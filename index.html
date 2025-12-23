@@ -38,11 +38,11 @@ header{
 }
 
 .logo-img{
-  width:28px;
-  height:28px;
-  object-fit:contain;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  object-fit:cover;
 }
-
 .logo-text{
   font-size:26px;
   color:#e78fb3;
@@ -271,6 +271,29 @@ footer{
   display:none !important;
 }
 
+#toast{
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff0f5;
+  color: #c75c8c;
+  padding: 12px 22px;
+  border-radius: 25px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  z-index: 999;
+}
+
+#toast.show{
+  opacity: 1;
+  transform: translateX(-50%) translateY(-10px);
+}
+
+
 </style>
 </head>
 
@@ -488,7 +511,7 @@ function scrollToSection(id){
 
 function addToCart(item, price){
   cart.push({item, price});
-  alert(item + " added! 💕");
+  showToast(item + " added! 💕");
   
   // shake & highlight cart icon
   const cartIcon = document.querySelector(".cart-icon");
@@ -606,11 +629,24 @@ function logout(){
   location.reload();
 }
 
+function showToast(message){
+  const toast = document.getElementById("toast");
+  toast.textContent = "Crafty Corner: " + message;
+  toast.classList.add("show");
+
+  setTimeout(()=>{
+    toast.classList.remove("show");
+  }, 2000);
+}
+
 </script>
 
 <button id="go-cart-btn" onclick="focusCart()">
   🛒 Go to Cart ⬆️
 </button>
+
+<div id="toast"></div>
+
 
 </body>
 </html>
